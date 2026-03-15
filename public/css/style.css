@@ -1,0 +1,128 @@
+/* Apple-style overrides and utilities */
+
+/* Hero arka plan: public/images/hero-bg.png — hafif bulanık */
+.hero-with-bg .hero-bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('/images/hero-bg.png');
+  background-size: cover;
+  background-position: center 46%;
+  background-repeat: no-repeat;
+  filter: blur(4px);
+  transform: scale(1.05);
+}
+.hero-with-bg .hero-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+}
+/* Resim yokken koyu arka plan */
+.hero-with-bg {
+  background: #1d1d1f;
+}
+
+/* Navbar logo */
+#nav img[alt="PRO6 Translations"] {
+  border-radius: 6px;
+}
+
+/* Nav: transparent → frosted glass on scroll */
+#nav {
+  background: rgba(251, 251, 253, 0.72);
+  backdrop-filter: saturate(180%) blur(20px);
+  -webkit-backdrop-filter: saturate(180%) blur(20px);
+}
+#nav.scrolled {
+  background: rgba(251, 251, 253, 0.9);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+}
+
+/* Hero text fade-in (stagger) */
+.hero-title { opacity: 0; transform: translateY(20px); }
+.hero-sub   { opacity: 0; transform: translateY(16px); }
+.hero-cta   { opacity: 0; transform: translateY(12px); }
+body.loaded .hero-title { animation: appleFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s forwards; }
+body.loaded .hero-sub   { animation: appleFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.25s forwards; }
+body.loaded .hero-cta   { animation: appleFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.4s forwards; }
+
+@keyframes appleFadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Section reveal on scroll */
+.section-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.section-reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Card hover - subtle scale & shadow (Apple product card feel) */
+.translator-card,
+.work-card {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+}
+.translator-card:hover,
+.work-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.12);
+}
+
+/* Filter button active state */
+.filter-btn.active,
+.filter-btn[data-active="true"] {
+  background-color: #1d1d1f !important;
+  color: white !important;
+}
+
+/* Modal */
+#work-modal[aria-hidden="false"] {
+  display: flex;
+}
+#work-modal[aria-hidden="true"] {
+  display: none;
+}
+.modal-content {
+  animation: modalIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes modalIn {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Translator/Work card image aspect */
+.aspect-photo {
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+}
+
+/* İş ortağı logoları hover */
+.partner-logo {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.partner-logo:hover {
+  transform: scale(1.08);
+  box-shadow: 0 12px 24px -8px rgba(0, 0, 0, 0.12);
+}
+.partner-logo img {
+  transition: opacity 0.2s ease;
+}
+.partner-logo:hover img {
+  opacity: 0.9;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Link underline - Apple style */
+a[href].hover\:underline:hover {
+  text-underline-offset: 3px;
+}
+npm run :-moz-drag-over
+npm run dev 
